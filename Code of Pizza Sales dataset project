@@ -1,0 +1,193 @@
+# Import libraries for Analysis
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load the Pizza sales dataset
+df = pd.read_excel("C:\\Users\\DELL\\Desktop\\Pizza Sales Dataset.xlsx")
+
+# Explore data
+print("First five row:/n",df.head())
+
+# Dataset info
+info = df.info()
+print(info)
+
+# Summary Statistics
+desc = df.describe()
+print(desc)
+
+# Total count of small, midium, large size of pizza
+size_counts=df['pizza_size'].value_counts()
+print(size_counts)
+
+# Count the pizza category
+pizza_category_count=df['pizza_category'].value_counts()
+print(pizza_category_count)
+
+# Calculate the total price of each type pizza
+pizza_ingredient=df.groupby('pizza_category')['total_price'].sum().reset_index()
+print(pizza_ingredient)
+
+
+# Number of pizza_name sales in quantity
+quantity = df.groupby('pizza_name')['quantity'].sum().reset_index()
+print(quantity)
+
+# Number of quanity of each size of pizza
+size = df.groupby('pizza_size')['quantity'].sum().reset_index()
+print(size)
+
+# Total sales of in each month
+df['order_date']=pd.to_datetime(df['order_date'],dayfirst=True)
+df['month_year']=df['order_date'].dt.to_period('M')
+monthly_sales=df.groupby('month_year')['total_price'].sum().reset_index()
+monthly_sales['month_year']=monthly_sales['month_year'].astype(str)
+print(monthly_sales)
+
+# Number of Quantity sales in each month
+df['order_date'] = pd.to_datetime(df['order_date'],dayfirst=True)
+df['month_year'] = df['order_date'].dt.to_period('M')
+monthly_quantity = df.groupby('month_year')['quantity'].sum().reset_index()
+monthly_quantity['month_year'] = monthly_quantity['month_year'].astype(str)
+print(monthly_quantity)
+
+# DataFrame Describe Summary
+desc.plot(kind='bar',figsize=(10,6))
+plt.title('DataFrame Describe Summary')
+plt.xlabel('Statistics')
+plt.ylabel('Values')
+plt.xticks(rotation=45)
+plt.show()
+
+#Total count of small, midium, large size of pizza
+plt.figure(figsize=(10,5))
+df['pizza_size'].value_counts().plot(
+    marker='o'
+)
+plt.title('Total count of small, medium, large size of pizza')
+plt.xlabel('Sizes')
+plt.ylabel('Count')
+plt.xticks(rotation=90)
+plt.show()
+
+# Pie Chart
+plt.figure(figsize=(10,5))
+df['pizza_size'].value_counts().plot(
+    kind='pie',
+    autopct='%1.1f%%',
+    title='Percentage of small, midium, large size of pizza'
+)
+plt.ylabel('')
+plt.tight_layout()
+plt.show()
+
+# Count the pizza category order by customers
+plt.figure(figsize=(10,5))
+df['pizza_category'].value_counts().plot(
+    kind='bar'
+)
+plt.title('Count the pizza category_order ordered by customer')
+plt.xlabel('Category')
+plt.ylabel('Counts')
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()
+
+# Pie Chart
+df['pizza_category'].value_counts().plot(
+    kind='pie',
+    figsize=(8,5),
+    autopct='%1.1f%%',
+    title='Percentage of Category_order ordered by customer'
+)
+plt.ylabel('')
+plt.show()
+
+# Number of pizza_name sales in quantity
+plt.figure(figsize=(10,5))
+quantity.plot(kind='bar',color='skyblue',edgecolor='black')
+plt.title('Number of pizza_name sales in quantity')
+plt.xlabel('Pizza name')
+plt.ylabel('Quantity')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+
+# Line plot 
+plt.figure(figsize=(10,5))
+sns.lineplot(x='pizza_name',y='quantity',data=df,marker='o')
+plt.title('Number of pizza_name sales in quantity')
+plt.xlabel('Pizza Name')
+plt.ylabel('Quantity')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+# scatter plot pizza category and total_price
+plt.figure(figsize=(10,5))
+sns.lineplot(x='pizza_category',y='total_price',data = df, marker = 'o')
+plt.title('Sales VS quantity')
+plt.xlabel('Pizza Category')
+plt.ylabel('Total Price')
+plt.tight_layout()
+plt.show()
+
+# Number of quanity sales of each size of pizza
+plt.figure(figsize=(10,5))
+size.plot(kind='line',color='black',marker='o')
+plt.title('Number of quanity sales of each size of pizza')
+plt.xlabel('Pizza Size')
+plt.ylabel('Quantity')
+plt.tight_layout()
+plt.show()
+
+
+# Bar plot of Number of sales quanity of each size of pizza
+plt.figure(figsize=(10,5))
+sns.barplot(x='pizza_size', y='quantity',data=df)
+plt.title('Number of quanity sales of each size of pizza')
+plt.xlabel('Pizza Size')
+plt.ylabel('Quantity')
+plt.tight_layout()
+plt.show()
+
+# Count plot of pizza size
+sns.countplot(x='pizza_size',data=df)
+plt.title('Count the size of pizza')
+plt.show()
+
+# Montly sales whole year
+plt.figure(figsize=(10,5))
+monthly_sales.plot(kind='bar',color='lightgreen',edgecolor='black')
+plt.title('Monthly Sales ')
+plt.xlabel('Month')
+plt.ylabel('Total Sales ($)')
+plt.tight_layout()
+plt.show()
+
+# Line plot of order data and total_price
+sns.lineplot(x='order_date',y='total_price',data=df,marker='o')
+plt.title('Monthly Sales')
+plt.xlabel('Month')
+plt.ylabel('Total sales ($)')
+plt.tight_layout()
+plt.show()
+
+# Graph how many quanity sales in per month
+plt.figure(figsize=(10,5))
+monthly_quantity.plot(kind='bar',color='gold',edgecolor='black')
+plt.title('Monthly Quantity Sales')
+plt.xlabel('Month')
+plt.ylabel('Quantity')
+plt.tight_layout()
+plt.show()
+
+sns.scatterplot(x='order_date',y='quantity',data=df,s=100)
+plt.title('Monthly Quantity Sales')
+plt.xlabel('Month')
+plt.ylabel('Quantity')
+plt.tight_layout()
+plt.show()
